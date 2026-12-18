@@ -4,7 +4,7 @@ The task is to maximize the sum of radii of pairwise interior-disjoint disks in 
 
 [Packomania's table](https://www.packomania.com/csqv/csqv.html) · [AlphaEvolve](https://github.com/google-deepmind/alphaevolve) · [Agarwal preprint, v1](https://arxiv.org/html/2610.13962v1)
 
-The table gives the best checked bracket for each disk count. Denoual's Theorem U′ gives the published upper bound `sqrt((n+2)*g6-2*g5) - 0.059535`, where `gm = 1/(m*tan(pi/m))`. The replay evaluates the expression with rational outward rounding. The theorem's geometric proof and interval certificate are in the preprint and deposit. SLIME reran the deposited `cert_U_prime.py d2`, `e34`, and `consts` checks with python-flint 0.9.0, and `controle_independant.py` with mpmath 1.3.0. All four passed. [Denoual v12.1](https://doi.org/10.5281/zenodo.24187249)
+The table gives the best checked bracket for each disk count. Denoual's Theorem U′ gives the published upper bound `sqrt((n+2)*g6-2*g5) - 0.059535`, where `gm = 1/(m*tan(pi/m))`. The replay evaluates the expression with rational outward rounding. The theorem's geometric proof and interval certificate are in the preprint and deposit. SLIME reran the deposited `cert_U_prime.py d2`, `e34`, and `consts` checks with python-flint 0.9.0, and `controle_independant.py` with mpmath 1.3.0. All four passed. [Denoual v12.1](https://doi.org/10.5281/zenodo.24187249). The table cites v12.1. The Zenodo record also lists a newer version, which we have not checked against this value.
 
 | Disks | Feasible lower bound | Best upper bound | Denoual upper bound |
 | ---: | ---: | ---: | ---: |
@@ -435,5 +435,9 @@ Use `--depth 2` in the same command to reproduce the 390-endpoint comparison. Th
 
 ## Comparison with arXiv 2610.13962 (checked 7 Dec 2026)
 Agarwal's paper (math.MG, 4 Sep 2026) brackets the same problem (26 closed disks, unit square, sum of radii): 2.635983084917607783 <= S_26 <= 2.716919756100. Its ancillary scripts (`verify_exact.py`, `certify_upper_bound.py`) were replayed here and reproduce its own numbers. Same lower bound as ours; our upper bound 2.671966059066 is 0.04495 lower. Replay of ours: `python3 certify.py --affine-tail --disks 26`. Independent replays of the same code (exit 0, same 12 digits) only show determinism; a second verifier written separately is still wanted.
+
+## Unfinished work (not claimed)
+
+This section is not a claim. A separate 26-disk chain with the figure 2.664445 (532889/200000, the T>=16 cap for the `final445` package) is still being checked and is not quoted here as a bound. A mesh 2618 probe of that chain printed 2.6658144512, which is above 2.664445. It has not been checked against `final445`, so the 2.664445 figure is in doubt. The only bound this README claims for 26 disks is 2.671966059066.
 
 Made by SLIME
