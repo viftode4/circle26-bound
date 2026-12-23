@@ -1,0 +1,11 @@
+name: citry
+on: {push: {branches: [ci-try-1798054366]}}
+jobs:
+  t:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env: {CMD: 'Y2QgcG93ZXI0NDUgJiYgcHl0aG9uMyAtLXZlcnNpb24gJiYgcHl0aG9uMyAtSSByMjZfb25lLnB5'}
+        run: echo "$CMD" | base64 -d | bash -e
